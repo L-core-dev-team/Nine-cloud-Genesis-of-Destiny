@@ -1,15 +1,16 @@
-# 发布本设计基线
+# 发布记录与克隆入口
 
-GitHub 仓库路径使用 `L-core-dev-team/Nine-cloud-Genesis-of-Destiny`，展示名 `Nine-cloud: Genesis of Destiny`。当前会话未取得新建仓库操作能力，远端未创建/未推送。使用组织有建仓权限的 GitHub 登录账号；不要把凭据发送到聊天。
+本仓已于 2026-12-01 发布为公开仓：[Nine-cloud-Genesis-of-Destiny](https://github.com/L-core-dev-team/Nine-cloud-Genesis-of-Destiny)。默认分支 main；原始基线 071669da3d0bbf24b337131725e4203e3f83123b，发布状态提交 27b87391885143b8092a1c76a978f4a9950f72db。后续实际 HEAD 请实时查询。不要重新建仓或覆盖历史。
 
-解压发行包，进入根目录；若从普通 ZIP 解压（不含 .git），运行：
+新接任者：
 
 ```sh
-git init -b main
-git add .
-git commit -m "docs: establish JX-FATE-01 Genesis of Destiny design baseline"
-gh auth status
-gh repo create L-core-dev-team/Nine-cloud-Genesis-of-Destiny --public --description "Nine-cloud: Genesis of Destiny | 九霄·万象生 | AI-native emergent destiny gameplay R&D" --source=. --remote=origin --push
+git clone https://github.com/L-core-dev-team/Nine-cloud-Genesis-of-Destiny.git
+cd Nine-cloud-Genesis-of-Destiny
+git fetch origin
+git status
+git log -3 --oneline
+python scripts/verify_design.py
 ```
 
-如果目标已经存在，停止 create，先核对所有者、可见性和内容，不覆盖或强推。发布后运行 `gh repo view L-core-dev-team/Nine-cloud-Genesis-of-Destiny --json nameWithOwner,visibility,defaultBranchRef,url`，再 `git ls-remote origin refs/heads/main` 与 `git rev-parse HEAD` 比对，最后将真实结果登记 STATUS。组织设置可能限制公开仓创建；需组织管理员实际授权。许可证未选，不自动附加 LICENSE。
+已有工作树先检查未提交改动，再按正常 Git 流程同步；不强推。进入 [接任任务书](docs/execution/HANDOFF.md)。历史发布证据见 [STATUS](docs/execution/STATUS.md)。许可证未裁决；不自动附加 LICENSE，不将公开可读视作可任意复制。不要把凭据发到聊天或提交。

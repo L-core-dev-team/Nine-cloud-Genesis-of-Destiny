@@ -4,7 +4,7 @@
 
 九霄第三研发线（`JX-FATE-01`）：命运涌现系统（Emergent Destiny System, EDS）。将随机发现、收藏、因果共鸣、人物人生、修炼构筑、世界事件和玩家创造连接为同一个可演化的游戏循环。抽取的不是既定结果，而是可以进入真实世界的可能性。
 
-**设计基线：V1.0 / 2026-12-01。状态：DESIGN_BASELINE / IMPLEMENTATION_NOT_STARTED。** 已确认建立独立公开研发仓库及采用融合方案作为设计起点；尚无运行产品、实际玩家验证、正式 Canon 扩展或商业化准入。此处不冒充 Claude 的原创方案，不代表现有九霄其他线路已经集成。
+**设计基线：V1.0 / 2026-12-01。状态：DESIGN_BASELINE_PUBLISHED / HANDOFF_READY / IMPLEMENTATION_NOT_STARTED。** 已确认建立独立公开研发仓库及采用融合方案作为设计起点；尚无运行产品、实际玩家验证、正式 Canon 扩展或商业化准入。此处不冒充 Claude 的原创方案，不代表现有九霄其他线路已经集成。
 
 | 项目 | 说明 |
 |---|---|
@@ -13,8 +13,14 @@
 | 动态视觉研发 | [Nine-cloud-Yingjie（映界）](https://github.com/L-core-dev-team/Nine-cloud-Yingjie) |
 | 组织 | L-core-dev-team |
 | 九霄人类作者 | 刘佑林（LYL-Z）、宋俊豪（quakhiak34568-lang） |
+| 万象生创意发起与初始建仓 | 刘佑林（LYL-Z） |
+| 万象生独立研发负责人 | 宋俊豪（quakhiak34568-lang），ChatGPT 为主力协作工具 |
 | 文档协作 | ChatGPT；后续贡献者按实际提交记录署名 |
 | 许可证 | 未裁决。公开可读不等于授予开放源码许可；不得擅自引入第三方代码或资产。 |
+
+## 接任入口
+
+**[研发负责人接任与启动指令](docs/execution/HANDOFF.md)**：宋俊豪负责独立推进 F0–F3；[原型对照协议](docs/execution/PLAYTEST-PROTOCOL.md) 为可修订的预研验收模板。日常可逆研究自主推进，跨线、生产及商业化授权另行处理。
 
 ## 唯一设计入口
 
