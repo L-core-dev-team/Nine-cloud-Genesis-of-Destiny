@@ -1,0 +1,10 @@
+{
+  "fixtureOnly": true,
+  "canonStatus": "NON_CANON_SANDBOX",
+  "definitions": [
+    {"id":"sandbox-river-sword","version":1,"kind":"encounter","title":"江底遗剑","rarity":"灵韵","canonRefs":[],"eligibilityRuleId":"sandbox-eligible","activationRuleId":"sandbox-investigate","effectIds":["sandbox-investigation-opportunity"]},
+    {"id":"sandbox-seal","version":1,"kind":"rumor","title":"故宗残印","rarity":"凡尘","canonRefs":[],"eligibilityRuleId":"sandbox-eligible","activationRuleId":"sandbox-observe","effectIds":["sandbox-observation-opportunity"]}
+  ],
+  "pool":{"id":"sandbox-free","version":1,"currency":"NONE","entries":[{"id":"sandbox-river-sword","version":1,"weight":1},{"id":"sandbox-seal","version":1,"weight":2}]},
+  "resonances":[{"id":"sandbox-old-sect","version":1,"requiredDefinitionRefs":["sandbox-river-sword@1","sandbox-seal@1"],"conditionRuleId":"sandbox-known-location","visibilityRuleId":"sandbox-known-evidence","eventTemplateId":"sandbox-old-sect-investigation","repetitionPolicy":"once-per-save"}]
+}
