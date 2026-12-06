@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: public action identity/text are preserved, sorted deterministically, without mutating input
+ok 1 - public action identity/text are preserved, sorted deterministically, without mutating input
+  ---
+  duration_ms: 4.442787
+  type: 'test'
+  ...
+# Subtest: unused private-shaped extras cannot affect this public-input projection; authorized actions are a positive control
+ok 2 - unused private-shaped extras cannot affect this public-input projection; authorized actions are a positive control
+  ---
+  duration_ms: 1.206972
+  type: 'test'
+  ...
+# Subtest: unknown, known-negative and remembered facts do not become a second private eligibility engine
+ok 3 - unknown, known-negative and remembered facts do not become a second private eligibility engine
+  ---
+  duration_ms: 0.811759
+  type: 'test'
+  ...
+# Subtest: every identity/revision disagreement fails before producing offers or memories
+ok 4 - every identity/revision disagreement fails before producing offers or memories
+  ---
+  duration_ms: 1.853887
+  type: 'test'
+  ...
+# Subtest: duplicate action IDs and malformed actionable text fail; labels are only bounded presentation
+ok 5 - duplicate action IDs and malformed actionable text fail; labels are only bounded presentation
+  ---
+  duration_ms: 0.561399
+  type: 'test'
+  ...
+# Subtest: a pending request stays exact after refreshed eligibility removes its original opportunity
+ok 6 - a pending request stays exact after refreshed eligibility removes its original opportunity
+  ---
+  duration_ms: 3.610629
+  type: 'test'
+  ...
+# Subtest: receipt recovery checks request key, committed revision, save, rule and current branch
+ok 7 - receipt recovery checks request key, committed revision, save, rule and current branch
+  ---
+  duration_ms: 0.886308
+  type: 'test'
+  ...
+# Subtest: rejected and clarification receipts confirm decisions without inventing a committed memory
+ok 8 - rejected and clarification receipts confirm decisions without inventing a committed memory
+  ---
+  duration_ms: 0.870405
+  type: 'test'
+  ...
+# Subtest: same-revision late text updates preserve memory identity and provenance, without rewriting historical meaning
+ok 9 - same-revision late text updates preserve memory identity and provenance, without rewriting historical meaning
+  ---
+  duration_ms: 0.584944
+  type: 'test'
+  ...
+# Subtest: accepted legal failure is an attempt; legacy outcome remains explicitly unspecified
+ok 10 - accepted legal failure is an attempt; legacy outcome remains explicitly unspecified
+  ---
+  duration_ms: 1.176717
+  type: 'test'
+  ...
+# Subtest: future, duplicate, mixed-rule or broken-transition story provenance fails closed
+ok 11 - future, duplicate, mixed-rule or broken-transition story provenance fails closed
+  ---
+  duration_ms: 1.262213
+  type: 'test'
+  ...
+# Subtest: a 900 KB-class public core has a <=24 KB projection; previews are Unicode-safe and full prose remains solely in story
+ok 12 - a 900 KB-class public core has a <=24 KB projection; previews are Unicode-safe and full prose remains solely in story
+  ---
+  duration_ms: 20.005859
+  type: 'test'
+  ...
+# Subtest: bounded offer windows never truncate executable text or conceal how many page entries were omitted
+ok 13 - bounded offer windows never truncate executable text or conceal how many page entries were omitted
+  ---
+  duration_ms: 1.037011
+  type: 'test'
+  ...
+# Subtest: integer overflow and altered persisted activation metadata are rejected
+ok 14 - integer overflow and altered persisted activation metadata are rejected
+  ---
+  duration_ms: 0.412239
+  type: 'test'
+  ...
+# Subtest: typed pickup, quest and return keep the exact public payload and use the existing typed turn endpoint
+ok 15 - typed pickup, quest and return keep the exact public payload and use the existing typed turn endpoint
+  ---
+  duration_ms: 0.856745
+  type: 'test'
+  ...
+# Subtest: mixed playerSave identities and unexpected typed payload keys cannot silently become free-text proposals
+ok 16 - mixed playerSave identities and unexpected typed payload keys cannot silently become free-text proposals
+  ---
+  duration_ms: 0.256859
+  type: 'test'
+  ...
+# Subtest: R05 negative control is a generic talk; R06 exposes only the committed historical ferry witness
+ok 17 - R05 negative control is a generic talk; R06 exposes only the committed historical ferry witness
+  ---
+  duration_ms: 4.260919
+  type: 'test'
+  ...
+# Subtest: later clearance, reload, reversed input and delayed prose cannot overwrite an earlier aground witness
+ok 18 - later clearance, reload, reversed input and delayed prose cannot overwrite an earlier aground witness
+  ---
+  duration_ms: 1.845744
+  type: 'test'
+  ...
+# Subtest: current/private-shaped state cannot invent, revise or broadcast a receipt witness
+ok 19 - current/private-shaped state cannot invent, revise or broadcast a receipt witness
+  ---
+  duration_ms: 2.159698
+  type: 'test'
+  ...
+# Subtest: only the exact new rule/Canon/artifact and direct named topic get the historical enhancement
+ok 20 - only the exact new rule/Canon/artifact and direct named topic get the historical enhancement
+  ---
+  duration_ms: 2.071678
+  type: 'test'
+  ...
+# Subtest: five own fields, strict string states and safe stamped time reject coercion, extras and malformed witness claims
+ok 21 - five own fields, strict string states and safe stamped time reject coercion, extras and malformed witness claims
+  ---
+  duration_ms: 3.150901
+  type: 'test'
+  ...
+# Subtest: legacy or unsuccessful receipts cannot acquire a new successful witness interpretation
+ok 22 - legacy or unsuccessful receipts cannot acquire a new successful witness interpretation
+  ---
+  duration_ms: 0.583621
+  type: 'test'
+  ...
+# Subtest: conflicting witnesses in one public receipt do not choose a claim by event order
+ok 23 - conflicting witnesses in one public receipt do not choose a claim by event order
+  ---
+  duration_ms: 0.43323
+  type: 'test'
+  ...
+# Subtest: zero/max safe minute, newest-page windows and the original Unicode/byte budgets remain bounded
+ok 24 - zero/max safe minute, newest-page windows and the original Unicode/byte budgets remain bounded
+  ---
+  duration_ms: 4.636393
+  type: 'test'
+  ...
+# Subtest: the exact entry bytes can execute as a dependency-free data URL as the host loader requires
+ok 25 - the exact entry bytes can execute as a dependency-free data URL as the host loader requires
+  ---
+  duration_ms: 13.276958
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 208.47955
