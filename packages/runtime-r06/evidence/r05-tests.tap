@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: public action identity/text are preserved, sorted deterministically, without mutating input
+ok 1 - public action identity/text are preserved, sorted deterministically, without mutating input
+  ---
+  duration_ms: 4.692747
+  type: 'test'
+  ...
+# Subtest: unused private-shaped extras cannot affect this public-input projection; authorized actions are a positive control
+ok 2 - unused private-shaped extras cannot affect this public-input projection; authorized actions are a positive control
+  ---
+  duration_ms: 1.545662
+  type: 'test'
+  ...
+# Subtest: unknown, known-negative and remembered facts do not become a second private eligibility engine
+ok 3 - unknown, known-negative and remembered facts do not become a second private eligibility engine
+  ---
+  duration_ms: 0.793361
+  type: 'test'
+  ...
+# Subtest: every identity/revision disagreement fails before producing offers or memories
+ok 4 - every identity/revision disagreement fails before producing offers or memories
+  ---
+  duration_ms: 2.320615
+  type: 'test'
+  ...
+# Subtest: duplicate action IDs and malformed actionable text fail; labels are only bounded presentation
+ok 5 - duplicate action IDs and malformed actionable text fail; labels are only bounded presentation
+  ---
+  duration_ms: 0.600997
+  type: 'test'
+  ...
+# Subtest: a pending request stays exact after refreshed eligibility removes its original opportunity
+ok 6 - a pending request stays exact after refreshed eligibility removes its original opportunity
+  ---
+  duration_ms: 1.343864
+  type: 'test'
+  ...
+# Subtest: receipt recovery checks request key, committed revision, save, rule and current branch
+ok 7 - receipt recovery checks request key, committed revision, save, rule and current branch
+  ---
+  duration_ms: 1.055428
+  type: 'test'
+  ...
+# Subtest: rejected and clarification receipts confirm decisions without inventing a committed memory
+ok 8 - rejected and clarification receipts confirm decisions without inventing a committed memory
+  ---
+  duration_ms: 0.706343
+  type: 'test'
+  ...
+# Subtest: same-revision late text updates preserve memory identity and provenance, without rewriting historical meaning
+ok 9 - same-revision late text updates preserve memory identity and provenance, without rewriting historical meaning
+  ---
+  duration_ms: 0.558434
+  type: 'test'
+  ...
+# Subtest: accepted legal failure is an attempt; legacy outcome remains explicitly unspecified
+ok 10 - accepted legal failure is an attempt; legacy outcome remains explicitly unspecified
+  ---
+  duration_ms: 0.94167
+  type: 'test'
+  ...
+# Subtest: future, duplicate, mixed-rule or broken-transition story provenance fails closed
+ok 11 - future, duplicate, mixed-rule or broken-transition story provenance fails closed
+  ---
+  duration_ms: 1.180893
+  type: 'test'
+  ...
+# Subtest: a 900 KB-class public core has a <=24 KB projection; previews are Unicode-safe and full prose remains solely in story
+ok 12 - a 900 KB-class public core has a <=24 KB projection; previews are Unicode-safe and full prose remains solely in story
+  ---
+  duration_ms: 20.231001
+  type: 'test'
+  ...
+# Subtest: bounded offer windows never truncate executable text or conceal how many page entries were omitted
+ok 13 - bounded offer windows never truncate executable text or conceal how many page entries were omitted
+  ---
+  duration_ms: 1.142336
+  type: 'test'
+  ...
+# Subtest: integer overflow and altered persisted activation metadata are rejected
+ok 14 - integer overflow and altered persisted activation metadata are rejected
+  ---
+  duration_ms: 0.581539
+  type: 'test'
+  ...
+# Subtest: typed pickup, quest and return keep the exact public payload and use the existing typed turn endpoint
+ok 15 - typed pickup, quest and return keep the exact public payload and use the existing typed turn endpoint
+  ---
+  duration_ms: 0.855072
+  type: 'test'
+  ...
+# Subtest: mixed playerSave identities and unexpected typed payload keys cannot silently become free-text proposals
+ok 16 - mixed playerSave identities and unexpected typed payload keys cannot silently become free-text proposals
+  ---
+  duration_ms: 0.247255
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 199.01614

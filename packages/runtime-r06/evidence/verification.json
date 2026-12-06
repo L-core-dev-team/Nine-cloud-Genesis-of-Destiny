@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "repository": "Genesis",
+  "baselineCommit": "45d717be5d5be035d68f8518fd4f57bcc87aad3d",
+  "generatedAtUTC": "2026-12-06T06:26:08.932527+00:00",
+  "layer": "public-wire component",
+  "runtime": "v24.22.3",
+  "candidateInputs": {
+    "packages/runtime-r06/README.md": "070840db78da02650d1a1674ea94f4e81f01d1a8c02f0bdf1f68c51c071454ab",
+    "packages/runtime-r06/index.d.ts": "8351e5ab75587fd2bf174d9725d80d1409efc5d2ffa375c0c5414469e806a829",
+    "packages/runtime-r06/index.mjs": "49778ca520d38da3082d38ca80d827340e18dfbc3ced4d809033241c9acbbd6d",
+    "packages/runtime-r06/package.json": "a83849f9ac7ea6b04dae398709de6229352a7fa85dec4303bbdfe6dc2ac053b7",
+    "packages/runtime-r06/test/compatibility.test.mjs": "4b8fb8c6362d2f311b3afcf2bec0262a181270e2f786d89a19bf69981c61f9a5",
+    "packages/runtime-r06/test/ferry-witness.test.mjs": "69741b8d27ee051b2a35e9dbe06da2963c536ccadaa1ef75e09c48e170ef7619"
+  },
+  "inputsUnchangedDuringRuns": true,
+  "entrySha256": "49778ca520d38da3082d38ca80d827340e18dfbc3ced4d809033241c9acbbd6d",
+  "oldR05Files": [
+    {
+      "path": "packages/runtime-r05/README.md",
+      "sha256": "e6317f9b25919a4638ad1d82c7f79a0f1468be101d655032f09dcbe7b8ccb9c5",
+      "identicalToBase": true
+    },
+    {
+      "path": "packages/runtime-r05/index.d.ts",
+      "sha256": "f14c0e15f2e8d7bd86e86b63be1d06d36a06b825a422187bee276cd975d65b44",
+      "identicalToBase": true
+    },
+    {
+      "path": "packages/runtime-r05/index.mjs",
+      "sha256": "42b686532917aad6a96a22ed654984cf2e237cdde044ab09f883d021cd6fc3a9",
+      "identicalToBase": true
+    },
+    {
+      "path": "packages/runtime-r05/package.json",
+      "sha256": "6751faf74deadb790317838c47fb60b7876cd39716f8e89ab768e55cf87ec95e",
+      "identicalToBase": true
+    },
+    {
+      "path": "packages/runtime-r05/test/runtime.test.mjs",
+      "sha256": "bb41973b72f04f3a53d1cf4e3e8cc65d9908e96b040c324d33ed75a36d5e59f9",
+      "identicalToBase": true
+    }
+  ],
+  "runs": [
+    {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "packages/runtime-r05/test/runtime.test.mjs"
+      ],
+      "exitCode": 0,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "log": "r05-tests.tap",
+      "sha256": "e9efdb39bf294c49b40ca675cfa318a38c31a4e834f27ef36d16394aaf4e4f43"
+    },
+    {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "packages/runtime-r06/test/compatibility.test.mjs",
+        "packages/runtime-r06/test/ferry-witness.test.mjs"
+      ],
+      "exitCode": 0,
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0,
+      "log": "r06-tests.tap",
+      "sha256": "2394a4ff22847435bbd7b9e11cc6d515647954141148988c41dec8a4b6740972"
+    }
+  ],
+  "counts": {
+    "r05": 16,
+    "r06": 25,
+    "inheritedR06": 16,
+    "newR06": 9
+  },
+  "limits": {
+    "database": "NOT_RUN by these component commands",
+    "http": "NOT_RUN by these component commands",
+    "browser": "NOT_RUN by these component commands",
+    "externalModels": "NOT_RUN",
+    "newArtwork": "NOT_RUN",
+    "humanPlaytest": "NOT_RUN",
+    "remoteCI": "NOT_RUN",
+    "production": "NOT_RUN",
+    "independentReview": "NOT_CLAIMED; implementation agent executed these tests"
+  },
+  "negativeControl": "R05 generic talk / unreviewed R06 tuple are expected prior capabilities, not baseline product defects."
+}
