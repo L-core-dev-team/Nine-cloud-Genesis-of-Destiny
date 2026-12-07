@@ -76,3 +76,5 @@ export function matchReceipt(activation: Activation, receipt: unknown):
   | Readonly<{ status: 'unknown'; saveId: string; requestKey: string }>
   | Readonly<{ status: 'confirmed'; decision: 'accepted' | 'rejected' | 'clarify'; outcome: Memory['outcome'] | null;
       saveId: string; requestKey: string; resultingRevision: number; eventIds: readonly string[] }>;
+
+export function projectOmegaExperience(experience:unknown,expectedScope:Identity & {deletionEpoch:number;visibilityPolicyVersion:string}):ReturnType<typeof projectExperience>;

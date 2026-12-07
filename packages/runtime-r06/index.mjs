@@ -272,3 +272,26 @@ export function matchReceipt(activation, receipt) {
     saveId: identity.saveId, requestKey: receipt.idempotencyKey, resultingRevision: receipt.resultingRevision,
     eventIds: binding.events.map(event => event.eventId) });
 }
+
+const omega = Object.freeze({
+  ruleVersion:'omega-ferry-dev-v1', canonVersion:'omega-ferry-dev:067ce8db93cfe0105141c89755044ad09dfb2ad73a77dd6d4178edfc2abe211d',
+  canonArtifactHash:'sha256:ee4237a75d64729cdfba08937dc40f81855e59c90bd5c88fc4eb24e29a2a4572',visibilityPolicyVersion:'p1-n3-author-view-v1',
+});
+
+/** The original request returned by prepareActivation remains the only recoverable action identity. */
+export function projectOmegaExperience(experience,expectedScope) {
+  const scope=experience?.scope;
+  requireValue(object(scope) && object(expectedScope) && sameIdentity(identityOf(scope),identityOf(expectedScope)) &&
+    sameIdentity(identityOf(scope),identityOf(experience.identity)) && integer(scope.deletionEpoch) &&
+    scope.deletionEpoch===expectedScope.deletionEpoch && scope.visibilityPolicyVersion===expectedScope.visibilityPolicyVersion &&
+    Object.entries(omega).every(([k,v])=>scope[k]===v),'GENESIS_OMEGA_SCOPE_MISMATCH');
+  for (const item of experience.story?.items??[]) {
+    const p=item?.presentation;
+    requireValue(object(p) && object(p.scope) && sameIdentity(identityOf(scope),identityOf(p.scope)) &&
+      scope.deletionEpoch===p.scope.deletionEpoch && scope.visibilityPolicyVersion===p.scope.visibilityPolicyVersion &&
+      p.worldRevision===item.receipt?.resultingRevision && p.turnId===item.receipt.idempotencyKey &&
+      integer(p.presentationRevision) && ((p.status==='published')===(typeof item.text==='string')),
+      'GENESIS_OMEGA_PUBLICATION_MISMATCH');
+  }
+  return projectExperience(experience,expectedScope);
+}
