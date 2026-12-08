@@ -30,3 +30,16 @@ sha256sum packages/runtime-r06/index.mjs
 原 R05 **16 项通过**；R06 **25 项通过**，其中 16 项是同一组旧行为的兼容回归，9 项为新增见证范围、相反历史、迟到正文、重载、禁止私有状态影响、错身份/时点/字段、严格类型、歧义回执、预算及入口独立加载测试。不存在把继承的测试重复计作独立反例的情况。旧入口的普通交谈和映界旧规则拒绝属于版本能力差异的负对照，不是把历史正确行为宣布为缺陷。
 
 [实际命令、运行版本、输入摘要与原始日志](evidence/verification.json) 保留精确组件身份及原 R05 所有文件的逐字不变核对。这些输入是合成公共 wire fixtures；它们不能证明主仓生成见证正确、认证成立、NPC 真实同地或没有隐藏数据泄漏。真实主仓 PostgreSQL/HTTP/浏览器的候选验收由 R06 主报告单列。该目录没有新模型调用、图片、真人文学/玩法对照或生产验证；这些能力不因组件通过而成立。
+
+
+## 2026-12-07 · Omega 实施后独立修订
+
+审查起点 `13eb9edf9e0f63fdb7d03684c509975688b2185c`。以上 R06 记录保留其历史含义；本节补充 Omega 独立入口的实际修复。
+
+`projectOmegaExperience` 原先允许 published + publication=null 的文字成为纪念预览，也未拒绝非法状态与任务组合。现按 PresentationEnvelopeV2 校验状态、任务、生成方式、策略、回执摘要和 publication ID/hash/protocol；未发布状态必须没有正文和 publication。原 `projectExperience` 与 R06 历史见证行为不变。
+
+Omega 入口仅支持固定的 omega-ferry-dev-v1 渡口 tuple，继承主仓的已授权机会与回执。激活仍固定原请求且 requestNarrative=false；不负责规则结算、授权或供应商派发。摘要仅作身份格式与一致性检查，内容权威仍是经过认证的主仓。
+
+新增回归 `omega-publication.test.mjs` 共 4 项，先在修复前运行并观察失败，再修改实现。完整 runtime-r06 测试现为 **29 项通过，0 跳过**，Node v24.22.3。入口 SHA-256：`429220ed9075c4fcb3bebcf2df5a3a2041adc2c70ccd23cf5674027ab39d2afd`。历史 evidence/verification.json 不改写成新结果。
+
+主仓 `scripts/narrative-n3/omega-consumer-http-smoke.mjs` 已通过真实隔离 PostgreSQL 17.11 / 回环 HTTP 的三仓消费、重复激活、21 回合历史回读与删除世代检查；浏览器渲染另列，离线夹具不提供文学效果证据。没有新增真实模型调用、费用、main 合并或生产部署。

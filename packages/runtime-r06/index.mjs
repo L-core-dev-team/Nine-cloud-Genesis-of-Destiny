@@ -278,6 +278,21 @@ const omega = Object.freeze({
   canonArtifactHash:'sha256:ee4237a75d64729cdfba08937dc40f81855e59c90bd5c88fc4eb24e29a2a4572',visibilityPolicyVersion:'p1-n3-author-view-v1',
 });
 
+// Match the host PresentationEnvelopeV2 contract before prose can become a memory.
+// Hashes bind identities here; the authenticated host remains the content authority.
+function omegaPublication(p,item) {
+  const digest=value=>typeof value==='string' && /^sha256:[a-f0-9]{64}$/.test(value);
+  if (!text(p.turnId,200) || !digest(p.receiptDigest) || !text(p.policyVersion,200) ||
+      !integer(p.worldRevision) || !integer(p.presentationRevision)) return false;
+  if (p.status==='not_requested') return p.taskId===null && p.generationMode==='none' &&
+    p.publication===null && item.text===null;
+  if (!text(p.taskId,200) || !['fixture','provider','deterministic'].includes(p.generationMode)) return false;
+  if (p.status==='published') return typeof item.text==='string' && object(p.publication) &&
+    text(p.publication.publicationId,200) && digest(p.publication.contentHash) &&
+    ['plain-text-v2','plain-text-v1','json-prose-v1'].includes(p.publication.bodyProtocol);
+  return ['pending','failed','withheld','revoked'].includes(p.status) && p.publication===null && item.text===null;
+}
+
 /** The original request returned by prepareActivation remains the only recoverable action identity. */
 export function projectOmegaExperience(experience,expectedScope) {
   const scope=experience?.scope;
@@ -290,7 +305,7 @@ export function projectOmegaExperience(experience,expectedScope) {
     requireValue(object(p) && object(p.scope) && sameIdentity(identityOf(scope),identityOf(p.scope)) &&
       scope.deletionEpoch===p.scope.deletionEpoch && scope.visibilityPolicyVersion===p.scope.visibilityPolicyVersion &&
       p.worldRevision===item.receipt?.resultingRevision && p.turnId===item.receipt.idempotencyKey &&
-      integer(p.presentationRevision) && ((p.status==='published')===(typeof item.text==='string')),
+      omegaPublication(p,item),
       'GENESIS_OMEGA_PUBLICATION_MISMATCH');
   }
   return projectExperience(experience,expectedScope);
